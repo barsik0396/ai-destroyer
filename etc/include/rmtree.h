@@ -1,0 +1,1 @@
+void rmtree(const char *path);

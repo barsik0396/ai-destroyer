@@ -2,8 +2,10 @@
 #include <stdbool.h> // bool
 #include <string.h> // strcmp
 #include "finder/include/copilot.h"
+#include "finder/include/claude.h"
 #include "etc/include/passargs.h"
 #include "etc/include/expanduser.h"
+#include "etc/include/rmtree.h"
 
 int main(int argc, char *argv[]) {
     passargs(argv[0], argv[1]);
@@ -34,6 +36,18 @@ int main(int argc, char *argv[]) {
         printf("clean\n");
         fflush(stdout);
     }
+    // claude code
+    printf("checking for claude code ... ");
+    fflush(stdout);
+    static bool claude = false;
+    if (claude_found()) {
+        claude = true;
+        printf("FOUND\n");
+        fflush(stdout);
+    } else {
+        printf("clean\n");
+        fflush(stdout);
+    }
     /* UNINSTALLS */
     // copilot
     if (copilot) {
@@ -46,5 +60,13 @@ int main(int argc, char *argv[]) {
             printf("failed\n");
             fflush(stdout);
         }
+    }
+    // claude code
+    if (claude) {
+        printf("uninstalling claude code ... ");
+        fflush(stdout);
+        rmtree(expanduser("~/.local/share/claude"));
+        printf("done\n");
+        fflush(stdout);
     }
 } // main
