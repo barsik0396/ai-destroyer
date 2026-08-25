@@ -6,6 +6,7 @@ add_executable(ai-destroyer
     main.c
     finder/copilot.c
     finder/claude.c
+    finder/qwen.c
     etc/expanduser.c
     etc/passargs.c
     etc/rmtree.c

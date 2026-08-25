@@ -3,6 +3,7 @@
 #include <string.h> // strcmp
 #include "finder/include/copilot.h"
 #include "finder/include/claude.h"
+#include "finder/include/qwen.h"
 #include "etc/include/passargs.h"
 #include "etc/include/expanduser.h"
 #include "etc/include/rmtree.h"
@@ -48,6 +49,18 @@ int main(int argc, char *argv[]) {
         printf("clean\n");
         fflush(stdout);
     }
+    // qwen code
+    printf("checking for qwen code ... ");
+    fflush(stdout);
+    static bool qwen = false;
+    if (qwen_found()) {
+        qwen = true;
+        printf("FOUND\n");
+        fflush(stdout);
+    } else {
+        printf("clean\n");
+        fflush(stdout);
+    }
     /* UNINSTALLS */
     // copilot
     if (copilot) {
@@ -68,5 +81,17 @@ int main(int argc, char *argv[]) {
         rmtree(expanduser("~/.local/share/claude"));
         printf("done\n");
         fflush(stdout);
+    }
+    // qwen code
+    if (qwen) {
+        printf("uninstalling qwen code ... ");
+        fflush(stdout);
+        if (remove(expanduser("~/.local/bin/qwen")) == 0) {
+            printf("done\n");
+            fflush(stdout);
+        } else {
+            printf("failed\n");
+            fflush(stdout);
+        }
     }
 } // main
